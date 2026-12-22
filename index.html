@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lanzamiento Ritmo Air · Ritmo Audio</title>
+<meta name="description" content="Jueves 4 de febrero de 2027 · 7:00 PM · Toca para ver tu invitación 🎧">
+<meta property="og:image" content="https://lanzamiento-ritmo-air.prismainvitaciones.workers.dev/preview-lanzamiento.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://lanzamiento-ritmo-air.prismainvitaciones.workers.dev/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://lanzamiento-ritmo-air.prismainvitaciones.workers.dev/preview-lanzamiento.jpg">
+<meta property="og:title" content="Lanzamiento Ritmo Air · Ritmo Audio">
+<meta property="og:description" content="Algo nuevo se escucha. Jueves 4 de febrero de 2027 · 7:00 PM">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --negro: #0E0F11;
+    --negro2: #17191D;
+    --lima: #C8F04A;
+    --lima-osc: #A9D22E;
+    --blanco: #F4F5F0;
+    --texto: rgba(244,245,240,0.68);
+    --borde: rgba(244,245,240,0.12);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--negro); color: var(--blanco); font-family: 'Inter', sans-serif; line-height: 1.7; overflow-x: hidden; }
+  img, iframe { max-width: 100%; }
+
+  section { position: relative; padding: 90px 24px; }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  .centro { text-align: center; }
+  .label { font-family: 'Space Grotesk', sans-serif; font-size: 0.75rem; letter-spacing: 4px; text-transform: uppercase; color: var(--lima); margin-bottom: 14px; font-weight: 600; }
+  h2 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(2rem, 7vw, 3.2rem); line-height: 1.05; letter-spacing: -1px; margin-bottom: 20px; }
+  h2 span { color: var(--lima); }
+  p { color: var(--texto); }
+
+  /* Portada */
+  #portada { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; overflow: hidden;
+    background: radial-gradient(ellipse 55% 40% at 50% 55%, rgba(200,240,74,0.12), transparent 70%), var(--negro); }
+  .marca { font-family: 'Space Grotesk', sans-serif; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; font-size: 0.85rem; color: var(--texto); }
+  .teaser { margin-top: 30px; font-size: 1.05rem; color: var(--texto); }
+  .producto { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(3.6rem, 17vw, 8rem); line-height: 0.9; letter-spacing: -3px; margin-top: 10px; }
+  .producto span { color: var(--lima); }
+  .ecualizador { display: flex; align-items: flex-end; justify-content: center; gap: 6px; height: 56px; margin-top: 30px; }
+  .barra { width: 7px; border-radius: 4px; background: var(--lima); animation: eq 1.1s ease-in-out infinite; }
+  .barra:nth-child(2n) { animation-duration: .8s; opacity: .8; }
+  .barra:nth-child(3n) { animation-duration: 1.4s; opacity: .6; }
+  @keyframes eq { 0%,100% { height: 12px; } 50% { height: 56px; } }
+  /* El ecualizador "suena" más fuerte cuando la música está activa */
+  .ecualizador.sonando .barra { animation-duration: .45s; }
+  .ecualizador.sonando .barra:nth-child(2n) { animation-duration: .35s; }
+  .ecualizador.sonando .barra:nth-child(3n) { animation-duration: .6s; }
+  .ecualizador.sonando { filter: drop-shadow(0 0 10px rgba(200,240,74,0.7)); }
+  /* Brillo que recorre el nombre del producto */
+  .producto { position: relative; }
+  .producto::after { content: 'Ritmo Air'; position: absolute; inset: 0; color: transparent; pointer-events: none;
+    background: linear-gradient(100deg, transparent 40%, rgba(255,255,255,0.55) 50%, transparent 60%); background-size: 260% 100%;
+    -webkit-background-clip: text; background-clip: text; animation: barrido 4s ease-in-out infinite; }
+  @keyframes barrido { 0% { background-position: 160% 0; } 60%,100% { background-position: -110% 0; } }
+  .fecha { margin-top: 30px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.95rem; letter-spacing: 2px; text-transform: uppercase; }
+  .btn-musica { margin-top: 28px; display: inline-flex; align-items: center; gap: 10px; padding: 13px 28px; border-radius: 50px; border: 1px solid var(--lima);
+    background: transparent; color: var(--lima); font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.88rem; cursor: pointer; transition: all .3s; }
+  .btn-musica:hover, .btn-musica.on { background: var(--lima); color: var(--negro); }
+  .desliza { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; color: var(--texto); }
+
+  /* Lo que viene */
+  .specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 30px; }
+  .spec { padding: 26px 22px; border-radius: 18px; background: var(--negro2); border: 1px solid var(--borde); }
+  .spec-num { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 2.4rem; color: var(--lima); line-height: 1; }
+  .spec h3 { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 1.1rem; margin-top: 10px; }
+  .spec p { font-size: 0.88rem; margin-top: 4px; }
+
+  /* Cuenta regresiva */
+  #cuenta { background: var(--lima); color: var(--negro); }
+  #cuenta .label { color: var(--negro); opacity: .7; }
+  #cuenta h2 { color: var(--negro); }
+  .countdown { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; max-width: 500px; margin: 10px auto 0; }
+  .cd-box { background: var(--negro); border-radius: 14px; padding: 18px 4px; }
+  .cd-num { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(1.9rem, 8vw, 2.6rem); line-height: 1; color: var(--lima); }
+  .cd-lbl { font-size: 0.62rem; letter-spacing: 2px; text-transform: uppercase; color: var(--texto); margin-top: 6px; }
+
+  /* Agenda */
+  .agenda { margin-top: 20px; }
+  .a-item { display: grid; grid-template-columns: 100px 1fr; gap: 18px; padding: 20px 0; border-bottom: 1px solid var(--borde); }
+  .a-item:last-child { border-bottom: none; }
+  .a-hora { font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: var(--lima); }
+  .a-titulo { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 1.2rem; color: var(--blanco); line-height: 1.3; }
+  .a-desc { font-size: 0.88rem; }
+
+  /* Beneficios */
+  #beneficios { background: var(--negro2); }
+  .benef { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 10px; }
+  .b-item { padding: 24px; border-radius: 18px; border: 1px solid var(--borde); text-align: left; }
+  .b-tag { display: inline-block; padding: 4px 12px; border-radius: 50px; background: rgba(200,240,74,0.14); color: var(--lima); font-size: 0.72rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+  .b-item h3 { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 1.15rem; margin-top: 12px; }
+  .b-item p { font-size: 0.88rem; margin-top: 4px; }
+
+  /* Ubicación */
+  .lugar { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.5rem; color: var(--blanco); }
+  .mapa { display: block; width: 100%; height: 260px; border: 1px solid var(--borde); border-radius: 18px; margin-top: 14px; background: var(--negro2); }
+  .btn { display: inline-block; margin-top: 18px; padding: 13px 30px; border-radius: 50px; text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-size: 0.9rem; font-weight: 600; transition: all .3s; }
+  .btn-borde { border: 1px solid var(--lima); color: var(--lima); }
+  .btn-borde:hover { background: var(--lima); color: var(--negro); }
+  .btn-lleno { background: var(--lima); color: var(--negro); border: none; cursor: pointer; }
+  .btn-lleno:hover { background: var(--lima-osc); }
+
+  /* Registro */
+  #registro { background: var(--negro2); }
+  form { max-width: 440px; margin: 10px auto 0; text-align: left; display: flex; flex-direction: column; gap: 14px; }
+  label { font-family: 'Space Grotesk', sans-serif; font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--lima); font-weight: 600; }
+  input, select { width: 100%; margin-top: 6px; padding: 13px 14px; border-radius: 12px; border: 1px solid var(--borde); background: var(--negro);
+    color: var(--blanco); font-family: 'Inter', sans-serif; font-size: 1rem; }
+  select option { color: #111; }
+  form .btn { text-align: center; margin-top: 8px; width: 100%; }
+  .nota { font-size: 0.8rem; margin-top: 14px; }
+
+  footer { padding: 46px 24px; text-align: center; font-size: 0.75rem; letter-spacing: 2px; color: var(--texto); border-top: 1px solid var(--borde); }
+  footer strong { color: var(--lima); }
+
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 480px) {
+    section { padding: 70px 18px; }
+    .a-item { grid-template-columns: 1fr; gap: 2px; }
+  }
+</style>
+</head>
+<body>
+
+<audio id="musica" src="musica.mp3" loop preload="none"></audio>
+
+<!-- PORTADA -->
+<section id="portada">
+  <p class="marca">Ritmo Audio presenta</p>
+  <p class="teaser">Algo nuevo se escucha…</p>
+  <h1 class="producto">Ritmo <span>Air</span></h1>
+  <div class="ecualizador" id="ecualizador" aria-hidden="true">
+    <div class="barra"></div><div class="barra"></div><div class="barra"></div><div class="barra"></div><div class="barra"></div>
+    <div class="barra"></div><div class="barra"></div><div class="barra"></div><div class="barra"></div>
+  </div>
+  <p class="fecha">Jueves 4 de febrero de 2027 <span style="white-space:nowrap">· 7:00 PM</span></p>
+  <button class="btn-musica" id="btnMusica" type="button">♪ Dale play</button>
+  <p class="desliza">Desliza ↓</p>
+</section>
+
+<!-- LO QUE VIENE -->
+<section id="producto">
+  <div class="wrap reveal">
+    <p class="label">Evento de lanzamiento</p>
+    <h2>Te invitamos a conocer<br><span>nuestros nuevos audífonos</span></h2>
+    <p>Después de dos años de diseño, Ritmo Air está listo. Sé de las primeras personas en escucharlos, probarlos y conocer al equipo que los creó.</p>
+    <div class="specs">
+      <div class="spec"><p class="spec-num">40 h</p><h3>De batería</h3><p>Una semana de música con una sola carga.</p></div>
+      <div class="spec"><p class="spec-num">ANC</p><h3>Cancelación de ruido</h3><p>Solo tú y tu música, donde sea.</p></div>
+      <div class="spec"><p class="spec-num">MX</p><h3>Diseñados en México</h3><p>Pensados y desarrollados en Guadalajara.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CUENTA REGRESIVA -->
+<section id="cuenta">
+  <div class="wrap centro reveal">
+    <p class="label">Faltan</p>
+    <h2>Para el lanzamiento</h2>
+    <div class="countdown">
+      <div class="cd-box"><div class="cd-num" id="dias">00</div><div class="cd-lbl">Días</div></div>
+      <div class="cd-box"><div class="cd-num" id="horas">00</div><div class="cd-lbl">Horas</div></div>
+      <div class="cd-box"><div class="cd-num" id="minutos">00</div><div class="cd-lbl">Min</div></div>
+      <div class="cd-box"><div class="cd-num" id="segundos">00</div><div class="cd-lbl">Seg</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- AGENDA -->
+<section id="agenda">
+  <div class="wrap reveal">
+    <p class="label">Agenda</p>
+    <h2>Así será <span>la noche</span></h2>
+    <div class="agenda">
+      <div class="a-item"><p class="a-hora">7:00 PM</p><div><p class="a-titulo">Registro y networking</p><p class="a-desc">Bebidas de bienvenida y música ambiental.</p></div></div>
+      <div class="a-item"><p class="a-hora">7:45 PM</p><div><p class="a-titulo">Presentación oficial</p><p class="a-desc">El equipo fundador presenta Ritmo Air.</p></div></div>
+      <div class="a-item"><p class="a-hora">8:15 PM</p><div><p class="a-titulo">Demo en vivo</p><p class="a-desc">Prueba los audífonos en nuestras cabinas de sonido.</p></div></div>
+      <div class="a-item"><p class="a-hora">9:00 PM</p><div><p class="a-titulo">Preguntas con el equipo de diseño</p><p class="a-desc">Conoce cómo se crearon, de la idea al producto.</p></div></div>
+      <div class="a-item"><p class="a-hora">9:30 PM</p><div><p class="a-titulo">After party con DJ</p><p class="a-desc">Celebramos hasta las 12:00 AM.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFICIOS -->
+<section id="beneficios">
+  <div class="wrap centro reveal">
+    <p class="label">Solo para invitados</p>
+    <h2>Beneficios <span>exclusivos</span></h2>
+    <div class="benef">
+      <div class="b-item"><span class="b-tag">Preventa</span><h3>20% de descuento</h3><p>Aparta tus Ritmo Air esa misma noche con precio especial.</p></div>
+      <div class="b-item"><span class="b-tag">Regalo</span><h3>Kit de bienvenida</h3><p>Estuche edición lanzamiento para los primeros 100 asistentes.</p></div>
+      <div class="b-item"><span class="b-tag">Prueba</span><h3>Escucha con tu música</h3><p>Lleva tu celular y prueba los Ritmo Air con tus canciones favoritas.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- UBICACIÓN -->
+<section id="ubicacion">
+  <div class="wrap centro reveal">
+    <p class="label">¿Dónde?</p>
+    <h2>Te esperamos <span>aquí</span></h2>
+    <p class="lugar">Foro Sonora</p>
+    <p>Polanco, Ciudad de México</p>
+    <iframe class="mapa" loading="lazy" title="Mapa del lugar del evento" src="https://maps.google.com/maps?q=19.4326,-99.1955&z=15&output=embed"></iframe>
+    <a class="btn btn-borde" href="https://www.google.com/maps/search/?api=1&query=19.4326,-99.1955" target="_blank" rel="noopener">Cómo llegar</a>
+  </div>
+</section>
+
+<!-- REGISTRO -->
+<section id="registro">
+  <div class="wrap centro reveal">
+    <p class="label">Cupo limitado</p>
+    <h2>Registra tu <span>asistencia</span></h2>
+    <p>Por favor regístrate antes del lunes 1 de febrero de 2027.</p>
+    <form id="formRegistro">
+      <div><label for="nombre">Nombre completo</label><input id="nombre" type="text" required placeholder="Tu nombre"></div>
+      <div><label for="empresa">Empresa o medio</label><input id="empresa" type="text" placeholder="Ej. Revista Sonido, Tienda Audio Plus"></div>
+      <div><label for="tipo">Asisto como</label>
+        <select id="tipo">
+          <option>Prensa</option>
+          <option>Distribuidor</option>
+          <option>Cliente</option>
+          <option>Creador de contenido</option>
+          <option>Invitado especial</option>
+        </select>
+      </div>
+      <button class="btn btn-lleno" type="submit">Registrarme por WhatsApp</button>
+    </form>
+    <p class="nota">Código de vestimenta: smart casual. Tu registro llega directo al equipo de Ritmo Audio.</p>
+  </div>
+</section>
+
+<footer>
+  ✦ Ritmo Audio · Lanzamiento Ritmo Air ✦<br><br>
+  Invitación diseñada por <strong>Prisma Invitaciones</strong>
+</footer>
+
+<script>
+  // Número de WhatsApp de quien recibe los registros (cambiar por el real)
+  const WHATSAPP_EQUIPO = '5215500000000';
+  const FECHA_EVENTO = new Date('2027-02-04T19:00:00-06:00');
+
+  // Música
+  const audio = document.getElementById('musica');
+  const btnMusica = document.getElementById('btnMusica');
+  btnMusica.addEventListener('click', () => {
+    if (audio.paused) {
+      audio.play().then(() => { btnMusica.textContent = '❚❚ Pausar'; btnMusica.classList.add('on'); document.getElementById('ecualizador').classList.add('sonando'); }).catch(() => {});
+    } else {
+      audio.pause(); btnMusica.textContent = '♪ Dale play'; btnMusica.classList.remove('on'); document.getElementById('ecualizador').classList.remove('sonando');
+    }
+  });
+
+  // Cuenta regresiva
+  const pad = n => String(n).padStart(2, '0');
+  function actualizar() {
+    const diff = Math.max(0, FECHA_EVENTO - new Date());
+    document.getElementById('dias').textContent = pad(Math.floor(diff / 86400000));
+    document.getElementById('horas').textContent = pad(Math.floor(diff / 3600000) % 24);
+    document.getElementById('minutos').textContent = pad(Math.floor(diff / 60000) % 60);
+    document.getElementById('segundos').textContent = pad(Math.floor(diff / 1000) % 60);
+  }
+  actualizar(); setInterval(actualizar, 1000);
+
+  // Registro por WhatsApp
+  document.getElementById('formRegistro').addEventListener('submit', e => {
+    e.preventDefault();
+    const nombre = document.getElementById('nombre').value.trim();
+    const empresa = document.getElementById('empresa').value.trim();
+    const tipo = document.getElementById('tipo').value;
+    let msg = 'Hola, quiero registrarme al lanzamiento de Ritmo Air.\nNombre: ' + nombre;
+    if (empresa) msg += '\nEmpresa o medio: ' + empresa;
+    msg += '\nAsisto como: ' + tipo;
+    window.open('https://wa.me/' + WHATSAPP_EQUIPO + '?text=' + encodeURIComponent(msg), '_blank');
+  });
+
+  // Animación al hacer scroll
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('visible'); obs.unobserve(en.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
